@@ -50,7 +50,7 @@ An end-to-end ESP8266 plant monitor that reads soil moisture and ambient light, 
 | [`firmware/`](firmware/README.md) | ESP8266 Arduino C++ sketch (`ESP8266WiFi` + `PubSubClient`), PlatformIO config, `A0` multiplexing wiring table, and `config.h.example` |
 | [`broker/`](broker/README.md) | Docker Compose setup for Eclipse Mosquitto 2 with `allow_anonymous false`, password auth template, and topic ACLs (`mosquitto/config/acl`) |
 | `broker/firewall/` | Reversible, idempotent Linux `nftables` scripts (`apply.sh`, `remove.sh`, `firewall.env.example`) and a network-namespace test script (`test.sh`) |
-| `web/` | Vite + vanilla JS dashboard with a simulated demo feed, MQTT-over-WebSocket client, status alerts, and recent-readings table |
+| `web/` | Vite + vanilla JS botanical field-sheet dashboard (soil-core column, sun-arc dial, ruled field log, MQTT-over-WebSocket client, and simulated demo feed) with CC0 fern backdrop in `web/public/` |
 | `docs/screenshots/` | Headless Chrome captures of the running dashboard in demo, dry-alert, stale, broker-settings, and mobile views |
 
 ## Firewall and broker security
@@ -92,3 +92,7 @@ cd ../firmware
 cp include/config.h.example include/config.h             # add Wi-Fi + MQTT credentials
 pio run -t upload
 ```
+
+## Credits
+
+- Background fern photograph (`web/public/fern-bg.jpg` and mobile crop `web/public/fern-bg-mobile.jpg`): **Annie Spratt**, via [Wikimedia Commons (`File:Ferns (Unsplash C2p1VDKNqqk).jpg`)](https://commons.wikimedia.org/wiki/File:Ferns_(Unsplash_C2p1VDKNqqk).jpg), licensed under [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
