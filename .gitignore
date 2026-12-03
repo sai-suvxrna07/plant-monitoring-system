@@ -1,0 +1,26 @@
+# Secrets & local configs
+firmware/include/config.h
+broker/mosquitto/config/passwd
+.env
+.env.*
+!.env.example
+
+# Broker runtime state
+broker/mosquitto/data/*
+!broker/mosquitto/data/.gitkeep
+broker/mosquitto/log/*
+!broker/mosquitto/log/.gitkeep
+
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# Web app
+web/node_modules/
+web/dist/
+web/.vite/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

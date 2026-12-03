@@ -1,0 +1,10 @@
+# Do not commit real passwords.
+# Generate broker/mosquitto/config/passwd locally with mosquitto_passwd:
+#
+#   docker run --rm -v "$PWD/mosquitto/config:/mosquitto/config" eclipse-mosquitto:2 \
+#     mosquitto_passwd -c -b /mosquitto/config/passwd plant-node YOUR_PASSWORD
+#
+# To add a second account for the web dashboard:
+#
+#   docker run --rm -v "$PWD/mosquitto/config:/mosquitto/config" eclipse-mosquitto:2 \
+#     mosquitto_passwd -b /mosquitto/config/passwd dashboard YOUR_DASHBOARD_PASSWORD

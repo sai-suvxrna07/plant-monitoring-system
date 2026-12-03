@@ -1,0 +1,45 @@
+#ifndef PLANT_MONITOR_CONFIG_H
+#define PLANT_MONITOR_CONFIG_H
+
+// Copy this file to firmware/include/config.h and fill in your credentials.
+// firmware/include/config.h is listed in .gitignore so secrets stay local.
+
+// Wi-Fi credentials (2.4 GHz network — ESP8266 does not support 5 GHz)
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+
+// Mosquitto MQTT broker settings (LAN IP or hostname)
+#define MQTT_HOST "192.168.1.50"
+#define MQTT_PORT 1883
+#define MQTT_USERNAME "plant-node"
+#define MQTT_PASSWORD "CHANGE_ME"
+#define MQTT_CLIENT_ID "esp8266-bench-fern"
+#define MQTT_TOPIC "plant/bench/telemetry"
+
+// Plant label included in JSON telemetry (keep plain ASCII, no quotes)
+#define PLANT_NAME "Bench fern"
+
+// Pin assignments (NodeMCU ESP8266 v2 / ESP-12E)
+#define PIN_ADC A0
+#define PIN_SOIL_POWER D1
+#define PIN_LDR_POWER D2
+#define PIN_DRY_LED D5
+
+// Publish cadence (milliseconds)
+#define PUBLISH_INTERVAL_MS 5000UL
+
+// Soil moisture calibration (raw 10-bit ADC: 0..1023)
+// Higher raw reading means drier soil on standard resistive and v1.2 capacitive
+// modules. Measure your own sensor in dry soil and freshly watered soil before
+// relying on the threshold.
+#define SOIL_DRY_RAW 820
+#define SOIL_WET_RAW 340
+#define SOIL_DRY_PCT_THRESHOLD 35.0f
+
+// Light sensor (LDR + 10k ohm voltage divider) rough indoor lux calibration
+// Higher raw reading means brighter light when LDR is on the high side (D2 -> LDR -> A0 -> 10k -> GND).
+#define LDR_DARK_RAW 40
+#define LDR_BRIGHT_RAW 920
+#define LDR_MAX_LUX 1500.0f
+
+#endif
