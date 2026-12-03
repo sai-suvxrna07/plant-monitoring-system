@@ -1,0 +1,11 @@
+# Mosquitto topic access control list (ACL)
+# Anonymous access is disabled in mosquitto.conf (allow_anonymous false).
+# With acl_file enabled, any topic not explicitly granted below is denied.
+
+# ESP8266 sensor node: publish telemetry only, no subscribe
+user plant-node
+topic write plant/+/telemetry
+
+# Web dashboard: read-only access to plant telemetry topics
+user dashboard
+topic read plant/+/telemetry

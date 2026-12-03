@@ -1,6 +1,7 @@
 # Secrets & local configs
 firmware/include/config.h
 broker/mosquitto/config/passwd
+broker/firewall/firewall.env
 .env
 .env.*
 !.env.example
